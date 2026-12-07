@@ -1,224 +1,310 @@
-# Kalakaari - AI-Powered Art Authentication & Marketplace
+# Craftora – AI-Driven Art Authentication & Digital Marketplace
 
-> Empowering artisans with AI-verified digital identity through conversational AI and blockchain provenance.
-
----
-
-## � Overview
-
-Kalakaari is a comprehensive platform that combines **Google Gemini AI**, **blockchain technology**, and **multi-modal vector search** to protect artisan intellectual property and create a trusted marketplace for authentic art.
-
-### Key Features
-
-- 🤖 **Conversational AI Onboarding** - Natural language art registration using Google Gemini
-- 🔍 **AI Duplicate Detection** - Multi-modal similarity search (image + text)
-- ⛓️ **Blockchain Provenance** - Immutable proof-of-creation on Polygon
-- 🛍️ **Smart Marketplace** - Dual-index vector search with Pinecone
-- ✅ **Digital Certificates** - QR-code enabled verification for physical artworks
+> A technology-driven ecosystem connecting traditional craftsmanship with AI-powered authentication, digital identity, and blockchain-backed provenance.
 
 ---
 
-## 🏗️ Architecture
+## 🌐 About Craftora
 
+Craftora is a digital platform designed to strengthen trust in the traditional art ecosystem by combining artificial intelligence, multimodal search, and blockchain technology.
+
+The platform provides tools for artisans to digitally register their creations, establish verifiable ownership records, discover similar artwork, and connect with customers through an integrated marketplace.
+
+By combining intelligent automation with decentralized verification, Craftora aims to make artwork registration, authentication, and discovery more accessible and reliable.
+
+### Core Features
+
+- 🤖 **Intelligent Artisan Onboarding** – Conversational artwork registration powered by Google Gemini and natural-language processing.
+- 🔍 **Multimodal Artwork Analysis** – Image and text similarity detection to identify potentially matching creations.
+- ⛓️ **Blockchain-Based Provenance** – Immutable artwork registration records anchored to the Polygon network.
+- 🛍️ **AI-Assisted Marketplace Discovery** – Vector-based retrieval for improved product discovery using Pinecone.
+- 🏷️ **Digital Artwork Identity** – Unique CraftID generation with QR-enabled verification for physical creations.
+
+---
+
+## 🏗️ System Architecture
+
+Craftora uses a modular architecture with independent services for AI-driven interactions, artwork identity management, blockchain operations, and marketplace functionality.
+
+```text
+┌────────────────────────────────────────────────────────────┐
+│                 Google Cloud Run                            │
+│                  Deployment Layer                           │
+├────────────────────────────────────────────────────────────┤
+│                                                            │
+│  Shop Frontend (Angular)  ←→  Shop Backend (FastAPI)       │
+│                                                            │
+│  Agentic Web-UI            ←→  Agentic Service              │
+│                                  (Gemini + ADK)             │
+│                                                            │
+│  Master-IP Backend (FastAPI)                                │
+│    ├── /create       → CraftID Generation                  │
+│    ├── /verify       → Blockchain Verification             │
+│    ├── /search       → Multimodal Search                   │
+│    └── Chain Batcher → Background Transaction Processing   │
+│                                                            │
+├────────────────────────────────────────────────────────────┤
+│                    Data Infrastructure                      │
+│                                                            │
+│    MongoDB Atlas       → CraftIDs and Products             │
+│    Pinecone            → Vector Search                     │
+│    Neon PostgreSQL     → Agent Sessions                    │
+│    Polygon Blockchain  → Immutable Provenance Records      │
+└────────────────────────────────────────────────────────────┘
 ```
-┌─────────────────────────────────────────────────────────┐
-│              Google Cloud Run (Hosting)                 │
-├─────────────────────────────────────────────────────────┤
-│                                                         │
-│  Shop Frontend (Angular) ←→ Shop Backend (FastAPI)     │
-│                                                         │
-│  Agentic Web-UI ←→ Agentic Service (Gemini + ADK)     │
-│                                                         │
-│  Master-IP Backend (FastAPI)                           │
-│    ├─ /create    - Generate CraftID                    │
-│    ├─ /verify    - Blockchain verification             │
-│    ├─ /search    - Multi-modal search                  │
-│    └─ Chain Batcher (Background Worker)                │
-│                                                         │
-│  Databases:                                             │
-│    ├─ MongoDB Atlas (CraftIDs, Products)               │
-│    ├─ Pinecone (Vector Search)                         │
-│    ├─ Neon PostgreSQL (Agent Sessions)                 │
-│    └─ Polygon Blockchain (Immutable Anchoring)         │
-└─────────────────────────────────────────────────────────┘
-```
+
+### Service Breakdown
+
+| Service | Responsibility |
+|---|---|
+| Agentic Service | Conversational AI and artisan onboarding |
+| Master-IP Backend | Artwork registration, verification, and similarity search |
+| Chain Batcher | Background blockchain transaction processing |
+| Shop Backend | Marketplace APIs and product management |
+| Shop Frontend | User-facing marketplace interface |
 
 ---
 
 ## 🛠️ Technology Stack
 
 ### Google AI & Cloud
-- **Google Gemini 2.0 Flash** - Conversational AI
-- **Google Agent Development Kit (ADK)** - Agent framework
-- **Firebase Authentication** - User management
-- **Google Cloud Run** - Serverless hosting
-- **Angular** - Frontend framework
 
-### AI/ML
-- **OpenAI CLIP (ViT-B/32)** - Image embeddings
-- **Sentence-Transformers** - Text embeddings
-- **Pinecone** - Vector database
+- **Google Gemini 2.0 Flash** – Conversational AI processing.
+- **Google Agent Development Kit (ADK)** – AI agent development framework.
+- **Firebase Authentication** – User authentication and identity management.
+- **Google Cloud Run** – Application hosting and deployment.
+- **Angular** – Frontend framework.
 
-### Backend
-- **Python & FastAPI** - Microservices
-- **MongoDB Atlas** - NoSQL database
-- **Neon PostgreSQL** - Relational database
-- **Web3.py** - Blockchain integration
+### AI / Machine Learning
+
+- **OpenAI CLIP (ViT-B/32)** – Image embeddings and visual similarity.
+- **Sentence-Transformers** – Semantic text embeddings.
+- **Pinecone** – Vector database and similarity retrieval.
+
+### Backend & Databases
+
+- **Python & FastAPI** – Backend services and REST API development.
+- **MongoDB Atlas** – NoSQL data storage.
+- **Neon PostgreSQL** – Relational database for agent sessions.
+- **Web3.py** – Blockchain integration.
 
 ### Blockchain
-- **Solidity** - Smart contracts
-- **Polygon (Amoy Testnet)** - Blockchain network
+
+- **Solidity** – Smart contract development.
+- **Polygon Amoy Testnet** – Blockchain network for provenance anchoring.
 
 ---
 
-## � Prerequisites
+## 📋 Prerequisites
 
-Before setting up the project, ensure you have:
+Make sure the following tools and services are available before starting:
 
-- **Python 3.11+** installed
-- **Node.js 18+** and npm installed
-- **Git** for version control
-- **MongoDB Atlas** account (free tier)
-- **Pinecone** account (free tier)
-- **Neon** PostgreSQL account (free tier)
-- **Google API Key** (from Google AI Studio)
-- **MetaMask wallet** with Polygon Amoy testnet configured
-- **Polygon Amoy testnet MATIC** (get from faucet)
+| Requirement | Version / Purpose |
+|---|---|
+| Python | 3.11+ |
+| Node.js | 18+ |
+| npm | Package management |
+| Git | Version control |
+| MongoDB Atlas | Database |
+| Pinecone | Vector database |
+| Neon PostgreSQL | Agent session storage |
+| Google API Key | Gemini integration |
+| MetaMask | Blockchain wallet |
+| Polygon Amoy MATIC | Testnet transactions |
+
+You will also need the appropriate API credentials and cloud service configurations.
 
 ---
 
-## 🚀 Local Setup
+## 🚀 Getting Started
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/swarupn17/kalakaari.git
-cd kalakaari
+git clone https://github.com/sankett45/Craftora.git
+cd Craftora
 ```
 
----
+### 2. Configure the Master-IP Service
 
-### 2. Master-IP Service Setup
+This service manages CraftID generation, artwork verification, similarity search, and blockchain anchoring.
 
-The core service for CraftID generation, verification, and blockchain anchoring.
+Navigate to the backend:
 
 ```bash
-# Navigate to service directory
 cd master-ip/server
+```
 
-# Create virtual environment
+Create a virtual environment:
+
+```bash
 python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+source venv/bin/activate
+```
 
-# Install dependencies
+For Windows:
+
+```powershell
+venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
 pip install --upgrade pip
 pip install -r requirements.txt
+```
 
-# Generate signing keys
+Generate signing keys:
+
+```bash
 cd chain/keys
-openssl ecparam -name prime256v1 -genkey -noout -out sign_priv.pem
-openssl ec -in sign_priv.pem -pubout -out sign_pub.pem
 
-# Create anchorer key file (KEEP THIS SECRET!)
+openssl ecparam -name prime256v1 -genkey -noout -out sign_priv.pem
+
+openssl ec -in sign_priv.pem -pubout -out sign_pub.pem
+```
+
+Configure the blockchain anchorer key:
+
+```bash
 echo "0xYOUR_PRIVATE_KEY_HERE" > anchorer_key.txt
 cd ../..
+```
 
-# Create .env file (see Environment Variables section below)
-nano .env
+Create the `.env` file using the configuration below.
 
-# Run the service
+Start the API:
+
+```bash
 PYTHONPATH=.. uvicorn app.main:app --reload --port 8000
 ```
 
-**In a separate terminal, run the chain batcher:**
+#### Start the Chain Batcher
+
+Open another terminal:
+
 ```bash
 cd master-ip/server
 source venv/bin/activate
 python -m chain.batcher
 ```
 
----
+### 3. Configure the Agentic AI Service
 
-### 3. Agentic Service Setup
-
-The conversational AI agent powered by Google Gemini.
+Navigate to the service directory:
 
 ```bash
-# Navigate to service directory
 cd agentic
+```
 
-# Create virtual environment
+Create and activate the environment:
+
+```bash
 python3 -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+source .venv/bin/activate
+```
 
-# Install dependencies
+For Windows:
+
+```powershell
+.venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
 pip install --upgrade pip
 pip install -r requirements.txt
+```
 
-# Create .env file (see Environment Variables section below)
-nano .env
+Configure the `.env` file and launch the service:
 
-# Run the service
+```bash
 PORT=8080 adk web
-# OR
+```
+
+Alternatively:
+
+```bash
 uvicorn main:app --reload --host 0.0.0.0 --port 8080
 ```
 
----
+### 4. Configure the Marketplace Backend
 
-### 4. Shop Backend Setup
-
-The marketplace backend service.
+Navigate to:
 
 ```bash
-# Navigate to service directory
 cd shop/shop-backend
+```
 
-# Create virtual environment
+Create the environment and install dependencies:
+
+```bash
 python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# Install dependencies
+source venv/bin/activate
 pip install -r requirements.txt
+```
 
-# Create .env file (see Environment Variables section below)
-nano .env
+Configure the `.env` file.
 
-# Run the service
+Start the backend:
+
+```bash
 uvicorn app.main:app --reload --port 8001
 ```
 
----
+### 5. Configure the Marketplace Frontend
 
-### 5. Shop Frontend Setup
-
-The Angular-based marketplace UI.
+Navigate to:
 
 ```bash
-# Navigate to frontend directory
 cd shop/shop-frontend
+```
 
-# Install dependencies
+Install frontend dependencies:
+
+```bash
 npm install
+```
 
-# Configure environment (edit src/environments/environments.ts)
-# Add Firebase config and API URLs
+Update the configuration in:
 
-# Run development server
+```text
+src/environments/environments.ts
+```
+
+Configure the Firebase credentials and backend API URLs.
+
+Start the Angular development server:
+
+```bash
 npm start
-# OR
-ng serve
+```
 
-# Access at http://localhost:4200
+Alternatively:
+
+```bash
+ng serve
+```
+
+Access the application at:
+
+```text
+http://localhost:4200
 ```
 
 ---
 
 ## 🔑 Environment Variables
 
-### Master-IP Service (`.env` in `master-ip/server/`)
+Each backend service requires its own environment configuration.
 
-```bash
+### Master-IP Service
+
+Location: `master-ip/server/.env`
+
+```env
 # MongoDB
 MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/?retryWrites=true&w=majority
 DB_NAME=masterip_db
@@ -226,11 +312,11 @@ DB_NAME=masterip_db
 # JWT
 SECRET_KEY=your_secret_key_here
 
-# Pinecone (Image Index)
+# Pinecone - Image Index
 PINECONE_API_KEY=your_pinecone_api_key
 INDEX_HOST=https://your-index.svc.pinecone.io
 
-# Pinecone (Text Index)
+# Pinecone - Text Index
 PINECONE_ENV=us-east1-aws
 PINECONE_TEXT_INDEX=text
 
@@ -239,10 +325,10 @@ WEB3_RPC_URL=https://rpc-amoy.polygon.technology
 CHAIN_ID=80002
 ANCHOR_CONTRACT_ADDRESS=0xYourDeployedContractAddress
 
-# Anchorer Private Key (FILE PATH - not the key itself!)
+# Anchorer Private Key
 ANCHORER_PRIVATE_KEY=/absolute/path/to/master-ip/server/chain/keys/anchorer_key.txt
 
-# Signing Keys (FILE PATHS)
+# Signing Keys
 SIGNER_KEY_PATH=/absolute/path/to/master-ip/server/chain/keys/sign_priv.pem
 PLATFORM_PUBKEY_PATH=/absolute/path/to/master-ip/server/chain/keys/sign_pub.pem
 
@@ -252,9 +338,11 @@ BATCH_LIMIT=5
 POLL_INTERVAL=10
 ```
 
-### Agentic Service (`.env` in `agentic/`)
+### Agentic Service
 
-```bash
+Location: `agentic/.env`
+
+```env
 # Neon PostgreSQL
 SESSION_SERVICE_URI=postgresql://username:password@host.neon.tech/database?sslmode=require
 DATABASE_URL=postgresql://username:password@host.neon.tech/database?sslmode=require
@@ -268,29 +356,37 @@ GOOGLE_GENAI_USE_VERTEXAI=FALSE
 PORT=8080
 ```
 
-### Shop Backend (`.env` in `shop/shop-backend/`)
+### Marketplace Backend
 
-```bash
+Location: `shop/shop-backend/.env`
+
+```env
 MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/?retryWrites=true&w=majority
 DB_NAME=shop_db
 ```
 
+**Security:** Replace all placeholder values with your own credentials. Never upload actual API keys, database passwords, private keys, or `.env` files to a public repository.
+
 ---
 
-## 🧪 Testing the Complete Flow
+## 🧪 API Testing
 
-### 1. Create a CraftID
+The following examples demonstrate the primary Master-IP service endpoints.
+
+### 1. Artwork Registration
+
+Create a digital identity for an artisan and their artwork.
 
 ```bash
 curl -sS -X POST "http://localhost:8000/create" \
   -H "Content-Type: application/json" \
   -d '{
     "artisan": {
-      "name": "Ravi Verma",
+      "name": "Sample Artisan",
       "location": "Mithila, Bihar",
       "contact_number": "9876543210",
-      "email": "ravi@example.com",
-      "aadhaar_number": "1234-5678-9101"
+      "email": "artisan@example.com",
+      "aadhaar_number": "XXXX-XXXX-XXXX"
     },
     "art": {
       "name": "Madhubani Painting",
@@ -300,13 +396,17 @@ curl -sS -X POST "http://localhost:8000/create" \
   }' | jq
 ```
 
-### 2. Verify a CraftID
+### 2. Artwork Verification
+
+Retrieve the verification information associated with a CraftID.
 
 ```bash
 curl -s "http://localhost:8000/verify/CID-00001" | jq
 ```
 
-### 3. Search for similar art
+### 3. Similarity Search
+
+Find potentially related artwork using a natural-language query.
 
 ```bash
 curl -X POST "http://localhost:8000/search" \
@@ -317,66 +417,100 @@ curl -X POST "http://localhost:8000/search" \
   }' | jq
 ```
 
-### 4. Check blockchain anchoring
+### 4. Blockchain Transaction Verification
 
-Monitor the chain batcher terminal, then verify on Polygonscan:
-```
+Monitor the chain batcher and retrieve the transaction hash.
+
+Verify the transaction through PolygonScan:
+
+```text
 https://amoy.polygonscan.com/tx/0xYOUR_TX_HASH
 ```
+
+Replace the placeholder with the actual transaction hash.
 
 ---
 
 ## 🔧 Troubleshooting
 
 ### Port Conflicts
+
+Identify processes occupying a specific port:
+
 ```bash
-# Find and kill process using a port
 lsof -i :8000
+```
+
+Terminate the process:
+
+```bash
 kill -9 <PID>
 ```
 
-### Pinecone Issues
-- Verify all environment variables are set correctly
-- Check API key validity
-- Ensure index names match
+### Pinecone Connectivity
 
-### Chain Batcher Not Working
-- Verify anchorer_key.txt exists and contains valid private key
-- Check you have testnet MATIC in your wallet
-- Verify contract address is correct
+- Validate the Pinecone API key.
+- Verify the configured index host.
+- Ensure the required indexes are available.
+- Check network connectivity.
 
-### MongoDB Connection
-- Whitelist your IP in MongoDB Atlas
-- Verify connection string format
-- Check database name
+### Blockchain Transaction Issues
+
+- Verify the anchorer key configuration.
+- Ensure the wallet has Polygon Amoy testnet MATIC.
+- Check the deployed smart contract address.
+- Validate the RPC endpoint.
+
+### MongoDB Connectivity
+
+- Verify the MongoDB connection URI.
+- Confirm database credentials.
+- Whitelist your IP address in MongoDB Atlas.
+- Check the configured database name.
 
 ---
 
-## 📂 Project Structure
+## 📁 Repository Structure
 
-```
-kalakaari/
-├── master-ip/          # Core CraftID service
-├── agentic/            # AI agent service
-├── shop/               # Marketplace frontend & backend
+```text
+Craftora/
+│
+├── agentic/                  # Conversational AI service
+│
+├── master-ip/                # Artwork identity and verification
+│
+├── shop/
+│   ├── shop-backend/         # Marketplace backend
+│   │
+│   └── shop-frontend/        # Angular application
+│
 └── README.md
 ```
 
 ---
 
-## 📜 License
+## 📜 License & Attribution
 
-This project is open-source and available under the MIT License.
+This repository contains material from the original Kalakaari project.
 
----
+The original project README identifies the project as MIT-licensed. The applicable original license text and copyright notices must be retained when redistributing the code. Refer to the original repository and verify its licensing before distribution.
 
-## 🙏 Acknowledgments
-
-- **Google AI Exchange Program**
-- **Google Cloud Platform**
-- **Polygon Network**
-- **OpenAI & Pinecone**
+Original project: https://github.com/shashankpatil28/kalakaari-ai-solution
 
 ---
 
-**Built with ❤️ for artisans everywhere**
+## 🙌 Acknowledgments
+
+The project makes use of technologies and services from:
+
+- Google AI and Google Cloud
+- Polygon Network
+- OpenAI
+- Pinecone
+- MongoDB Atlas
+- Neon PostgreSQL
+- Open-source developer community
+
+---
+
+**Craftora – Preserving Creativity Through Intelligent Technology.**
