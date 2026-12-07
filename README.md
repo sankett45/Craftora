@@ -489,15 +489,7 @@ Craftora/
 
 ---
 
-## 📜 License & Attribution
 
-This repository contains material from the original Kalakaari project.
-
-The original project README identifies the project as MIT-licensed. The applicable original license text and copyright notices must be retained when redistributing the code. Refer to the original repository and verify its licensing before distribution.
-
-Original project: https://github.com/shashankpatil28/kalakaari-ai-solution
-
----
 
 ## 🙌 Acknowledgments
 
